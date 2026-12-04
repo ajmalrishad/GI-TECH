@@ -73,10 +73,10 @@ const GlobalPartners = () => {
   };
 
   return (
-    <section id="brands" className="py-20 bg-white w-full overflow-hidden">
+    <section id="brands" className="py-14 sm:py-20 bg-white w-full overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <span className="inline-block text-xs sm:text-sm uppercase tracking-widest font-bold text-primary mb-2">
             Authorized Integration Partners
           </span>
@@ -136,7 +136,7 @@ const GlobalPartners = () => {
                 <p className="text-sm font-semibold text-slate-500 mt-1 mb-2.5">
                   {brand.category}
                 </p>
-                <p className="text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   {brand.description}
                 </p>
               </div>
@@ -186,7 +186,7 @@ const GlobalPartners = () => {
               className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 my-auto flex flex-col"
             >
               {/* Modal Top Header */}
-              <div className="p-5 sm:p-7 border-b border-slate-100 flex items-start justify-between bg-slate-50/80 rounded-t-3xl sticky top-0 z-20 backdrop-blur-sm">
+              <div className="p-5 sm:p-7 border-b border-slate-100 flex items-start justify-between gap-3 bg-slate-50/80 rounded-t-3xl sticky top-0 z-20 backdrop-blur-sm">
                 <div className="flex items-center gap-4">
                   {activeBrandModal.logo ? (
                     <div className="h-14 w-28 sm:w-36 bg-white p-2.5 rounded-xl border border-slate-200/80 flex items-center justify-center shadow-2xs shrink-0">

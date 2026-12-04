@@ -40,12 +40,12 @@ const industries = [
 const Footer = () => {
   return (
     <footer className="bg-slate-950 text-slate-400 border-t border-slate-800 text-sm w-full overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-24 sm:pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 xl:gap-10">
           {/* Company Bio & Registered Office Details */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="lg:col-span-4 space-y-4">
             <Link to="/" className="inline-block group">
-              <img src={LogoWhite} alt="GI Tech" className="h-11 sm:h-13 w-auto object-contain transition-transform group-hover:scale-105" />
+              <img src={LogoWhite} alt="GI Tech" className="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105" />
             </Link>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
               GI Tech is your authorized engineering partner for
@@ -63,25 +63,25 @@ const Footer = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-800/80">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2 border-t border-slate-800/80">
+                <div className="flex items-center gap-2 whitespace-nowrap">
                   <FaPhoneAlt className="text-primary shrink-0" size={13} />
                   <span>Tel: <a href="tel:+97165573364" className="hover:text-white transition-colors">+971 6 5573364</a></span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 whitespace-nowrap">
                   <FaFax className="text-primary shrink-0" size={13} />
                   <span>Fax: +971 6 5573365</span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-800/80">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2 border-t border-slate-800/80">
+                <div className="flex items-center gap-2 whitespace-nowrap">
                   <FaMobileAlt className="text-emerald-400 shrink-0" size={14} />
                   <span>Mob: <a href="tel:+971559241038" className="text-emerald-400 font-semibold hover:underline">+971 55 9241038</a></span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 whitespace-nowrap">
                   <FaEnvelope className="text-primary shrink-0" size={13} />
-                  <a href="mailto:projects@gitek.ae" className="hover:text-white transition-colors truncate">
+                  <a href="mailto:projects@gitek.ae" className="hover:text-white transition-colors">
                     projects@gitek.ae
                   </a>
                 </div>
@@ -128,7 +128,7 @@ const Footer = () => {
           </div>
 
           {/* Applications */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="lg:col-span-3 space-y-3">
             <h4 className="text-sm font-bold uppercase tracking-widest text-white">
               Key Sectors
             </h4>

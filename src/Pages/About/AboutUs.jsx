@@ -39,10 +39,10 @@ const AboutUs = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12 sm:space-y-16">
         {/* Core Profile Card */}
-        <div className="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200/80 shadow-2xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="bg-white rounded-2xl p-6 sm:p-10 lg:p-12 border border-slate-200/80 shadow-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-8 space-y-5">
               <span className="text-xs font-bold text-primary uppercase tracking-wider">
                 Founded in 2011 • Engineering Excellence
@@ -50,14 +50,14 @@ const AboutUs = () => {
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                 Precision-Engineered Automation Backed by Global Brands
               </h2>
-              <p className="text-justify text-base text-slate-700 leading-relaxed font-normal">
+              <p className="text-left text-base text-slate-700 leading-relaxed font-normal">
                 GI Tech is a total solution provider and premier authorized supplier of Variable Frequency Drives (VFD) in Dubai & UAE,
                 high-performance frequency inverters and frequency converters, and turnkey automation solutions.
                 With deep expertise across HVAC, pumps, fans, and manufacturing sectors, we deliver precision systems that
                 cut energy consumption by up to 50% while maximizing operational reliability. Started in 2011 in the UAE,
                 we provide certified engineering backed by world-class brands with local stock and fast GCC dispatch.
               </p>
-              <p className="text-justify text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="text-left text-sm text-slate-600 leading-relaxed font-normal">
                 From low-voltage variable frequency drives (0.37kW to 355kW), dedicated CE-certified single-phase input &amp; output VFDs,
                 and intelligent soft starters to KEB COMBIVERT F5 to F6 conversion engineering and certified 24/7 VFD repairs in Dubai &amp; Sharjah,
                 our multidisciplinary team of engineers delivers turnkey accountability for plants across Dubai and the UAE.
@@ -114,7 +114,7 @@ const AboutUs = () => {
 
         {/* Tabbed details */}
         <div className="space-y-8">
-          <div className="flex justify-center border-b border-slate-200">
+          <div className="flex flex-wrap justify-center gap-1 sm:gap-2 border-b border-slate-200">
             {[
               { id: "overview", label: "Core Values", icon: FaAward },
               { id: "capabilities", label: "Engineering Capabilities", icon: FaCogs },
@@ -125,12 +125,12 @@ const AboutUs = () => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-6 py-4 text-sm font-semibold border-b-2 transition-all cursor-pointer ${activeTab === tab.id
+                  className={`flex items-center gap-2 px-3.5 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-semibold border-b-2 transition-all cursor-pointer whitespace-nowrap ${activeTab === tab.id
                     ? "border-primary text-primary"
                     : "border-transparent text-slate-500 hover:text-slate-800"
                     }`}
                 >
-                  <TabIcon size={14} />
+                  <TabIcon size={14} className="shrink-0" />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -139,27 +139,27 @@ const AboutUs = () => {
 
           {activeTab === "overview" && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs space-y-3">
+              <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
                 <h3 className="text-lg font-bold text-slate-900">Precision First</h3>
-                <p className="text-justify text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-left text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Every control panel and drive sizing adheres to stringent
                   international standards, ensuring reliable operation under high
                   thermal and vibrational industrial loads.
                 </p>
               </div>
 
-              <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs space-y-3">
+              <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
                 <h3 className="text-lg font-bold text-slate-900">Energy Stewardship</h3>
-                <p className="text-justify text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-left text-xs sm:text-sm text-slate-600 leading-relaxed">
                   We specialize in VFD and harmonic mitigation strategies that
                   curb electrical demand charges and substantially lower plant kWh
                   expenditures.
                 </p>
               </div>
 
-              <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs space-y-3">
+              <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
                 <h3 className="text-lg font-bold text-slate-900">Reliable Partnership</h3>
-                <p className="text-justify text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-left text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Long-term client relationships anchored in transparent
                   technical consultation, genuine OEM parts, and dependable
                   lifecycle assistance.
@@ -172,7 +172,7 @@ const AboutUs = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-2">
                 <h4 className="text-base font-bold text-slate-900">Drive & Motor Control</h4>
-                <p className="text-justify text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-left text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Sizing, parameterization, and integration of Variable Frequency
                   Drives (Invertek) and soft starters (Aucom) across municipal
                   pumps, cooling towers, and heavy extruders.
@@ -180,14 +180,14 @@ const AboutUs = () => {
               </div>
               <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-2">
                 <h4 className="text-base font-bold text-slate-900">Precision Gearboxes & Drives</h4>
-                <p className="text-justify text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-left text-xs sm:text-sm text-slate-600 leading-relaxed">
                   German-engineered planetary and spiral bevel gearboxes (VOGEL Antriebstechnik)
                   providing low backlash, maximum torque density, and up to 98% efficiency.
                 </p>
               </div>
               <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-2">
                 <h4 className="text-base font-bold text-slate-900">Safety Braking & Motion</h4>
-                <p className="text-justify text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-left text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Electromagnetic holding and emergency brakes (Kendrion Intorq)
                   integrated for hoists, passenger elevators, and crane traverse
                   safety systems.
@@ -195,14 +195,14 @@ const AboutUs = () => {
               </div>
               <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-2">
                 <h4 className="text-base font-bold text-slate-900">Solar Pumping Solutions</h4>
-                <p className="text-justify text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-left text-xs sm:text-sm text-slate-600 leading-relaxed">
                   High-efficiency solar water pumping systems and inverters
                   engineered for sustainable agriculture, irrigation, and off-grid water conservancy.
                 </p>
               </div>
-              <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-2">
+              <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-2 md:col-span-2">
                 <h4 className="text-base font-bold text-slate-900">Turnkey Panel Assembly</h4>
-                <p className="text-justify text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-left text-xs sm:text-sm text-slate-600 leading-relaxed">
                   In-house design, CAD schematics, panel fabrication, wiring,
                   testing, and site commissioning for PLC/SCADA and MCC panels.
                 </p>

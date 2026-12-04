@@ -93,7 +93,7 @@ const TechnicalServices = () => {
                   <h3 className="text-lg font-bold text-slate-900 leading-snug">
                     {service.title}
                   </h3>
-                  <p className="text-justify text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  <p className="text-left text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
                     {service.description}
                   </p>
                 </div>
@@ -121,7 +121,7 @@ const TechnicalServices = () => {
             <h3 className="text-xl sm:text-2xl font-bold text-white">
               Emergency Breakdown Support Available
             </h3>
-            <p className="text-justify text-xs sm:text-sm text-slate-400 max-w-xl">
+            <p className="text-center md:text-left text-xs sm:text-sm text-slate-400 max-w-xl">
               Our service engineers are equipped with calibrated test equipment
               and loaner drives to minimize unplanned production interruptions.
             </p>

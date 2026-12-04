@@ -3,10 +3,10 @@ import { FaBullseye, FaEye } from "react-icons/fa";
 
 const Moto = () => {
   return (
-    <section className="py-20 bg-white border-t border-slate-100 w-full overflow-hidden relative">
+    <section className="py-14 sm:py-20 bg-white border-t border-slate-100 w-full overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <span className="inline-block text-xs sm:text-sm uppercase tracking-widest font-bold text-primary mb-2">
             Strategic Purpose
           </span>
@@ -42,7 +42,7 @@ const Moto = () => {
               <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                 Our Mission
               </h3>
-              <p className="text-justify text-base sm:text-lg text-slate-600 leading-relaxed font-normal pt-1">
+              <p className="text-left text-base sm:text-lg text-slate-600 leading-relaxed font-normal pt-1">
                 To empower industries through cutting-edge solutions in Power
                 Transmission, Automation, and Robotics, driving efficiency,
                 sustainability, and innovation. We are committed to delivering
@@ -73,7 +73,7 @@ const Moto = () => {
               <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                 Our Vision
               </h3>
-              <p className="text-justify text-base sm:text-lg text-slate-600 leading-relaxed font-normal pt-1">
+              <p className="text-left text-base sm:text-lg text-slate-600 leading-relaxed font-normal pt-1">
                 To be the leading provider of innovative automation and robotics
                 solutions that drive industry transformation, sustainability, and
                 excellence. We envision a future where intelligent technologies

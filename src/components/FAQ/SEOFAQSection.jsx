@@ -55,10 +55,10 @@ const SEOFAQSection = () => {
   };
 
   return (
-    <section id="faq" className="py-20 bg-slate-50 border-t border-slate-200/80 w-full overflow-hidden">
+    <section id="faq" className="py-14 sm:py-20 bg-slate-50 border-t border-slate-200/80 w-full overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-primary text-xs sm:text-sm font-bold tracking-wide mb-3">
             <FaQuestionCircle size={14} />
             <span>VFD & Frequency Inverter FAQ • Dubai & UAE</span>
@@ -125,10 +125,10 @@ const SEOFAQSection = () => {
         </div>
 
         {/* Technical Engineering Assistance Banner */}
-        <div className="mt-12 p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 text-white rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mt-10 sm:mt-12 p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 text-white rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="text-lg sm:text-xl font-bold">Need Drive Sizing or Urgent VFD Repair in Dubai?</h4>
-            <p className="text-justify text-xs sm:text-sm text-slate-300">
+            <p className="text-center sm:text-left text-xs sm:text-sm text-slate-300">
               Speak directly with our qualified drive specialists for motor matching, harmonic studies, or emergency on-site repair.
             </p>
           </div>

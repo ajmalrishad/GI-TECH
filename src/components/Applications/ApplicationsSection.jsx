@@ -354,10 +354,10 @@ const ApplicationsSection = () => {
   };
 
   return (
-    <section id="applications" className="py-20 bg-white w-full overflow-hidden border-t border-slate-100">
+    <section id="applications" className="py-14 sm:py-20 bg-white w-full overflow-hidden border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
           <span className="inline-block text-xs uppercase tracking-widest font-bold text-primary mb-2">
             Drive &amp; Motion Applications • HVAC, Pumps, Fans, Conveyors &amp; More
           </span>
@@ -370,26 +370,26 @@ const ApplicationsSection = () => {
             industrial fans, conveyors, cranes, and high-speed turbomachinery across Dubai and UAE.
             Engineered with Invertek Optidrive, KEB COMBIVERT &amp; Aucom soft starters for maximum uptime.
           </p>
-
-          {/* Category Filter Pills */}
-          <div className="flex items-center gap-2.5 mt-8 overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap sm:justify-center no-scrollbar">
-            {categoryTabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setSelectedCategory(tab.id)}
-                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
-                  selectedCategory === tab.id
-                    ? "bg-slate-900 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200/80"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
         </div>
 
-        {/* Applications Grid: Uniform Professional Design Without Key Focus */}
+        {/* Category Filter Pills - Wraps cleanly without horizontal edge clipping */}
+        <div className="max-w-5xl mx-auto mb-10 sm:mb-12 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          {categoryTabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setSelectedCategory(tab.id)}
+              className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
+                selectedCategory === tab.id
+                  ? "bg-slate-900 text-white shadow-sm"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200/80"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Applications Grid: Uniform Professional Design */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredApps.map((app) => {
             const IconComponent = app.icon;
@@ -401,16 +401,16 @@ const ApplicationsSection = () => {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.25 }}
-                className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col justify-between overflow-hidden p-6 sm:p-7 relative"
+                className="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col overflow-hidden p-6 sm:p-7 relative"
               >
-                <div>
+                <div className="flex flex-col flex-1">
                   {/* Top Bar: Icon & Category Tag ONLY */}
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="p-3 rounded-xl bg-blue-50 text-primary border border-blue-100">
+                    <div className="p-3 rounded-xl bg-blue-50 text-primary border border-blue-100 shrink-0">
                       <IconComponent size={22} />
                     </div>
 
-                    <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-200 capitalize">
+                    <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-200 capitalize whitespace-nowrap">
                       {categoryNameMap[app.category] || "Engineered Solution"}
                     </span>
                   </div>
@@ -422,13 +422,13 @@ const ApplicationsSection = () => {
                     {app.tagline}
                   </p>
 
-                  <p className="text-justify text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-5 line-clamp-3">
+                  <p className="text-left text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-5">
                     {app.summary}
                   </p>
 
-                  {/* Highlights Bullet List */}
-                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 mb-5">
-                    <p className="text-justify text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                  {/* Highlights Bullet List aligned cleanly at bottom above buttons */}
+                  <div className="mt-auto bg-slate-50 p-4 rounded-xl border border-slate-100 mb-5">
+                    <p className="text-left text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
                       Core Drive Engineering:
                     </p>
                     <ul className="space-y-1.5">
@@ -482,7 +482,7 @@ const ApplicationsSection = () => {
                   <FaTimes size={20} />
                 </button>
 
-                <div className="flex items-start gap-4 pb-5 border-b border-slate-100">
+                <div className="flex items-start gap-4 pb-5 border-b border-slate-100 pr-10">
                   <div className="p-3.5 rounded-2xl bg-blue-50 text-primary border border-blue-100 shrink-0">
                     <activeModalApp.icon size={28} />
                   </div>
@@ -490,17 +490,17 @@ const ApplicationsSection = () => {
                     <span className="text-xs font-bold text-primary uppercase tracking-wider">
                       {categoryNameMap[activeModalApp.category] || "Engineered Solution"}
                     </span>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    <h3 className="text-xl sm:text-3xl font-extrabold text-slate-900">
                       {activeModalApp.name}
                     </h3>
-                    <p className="text-justify text-xs sm:text-sm font-medium text-slate-500 mt-0.5">
+                    <p className="text-left text-xs sm:text-sm font-medium text-slate-500 mt-0.5">
                       {activeModalApp.tagline}
                     </p>
                   </div>
                 </div>
 
                 <div className="py-5 space-y-4">
-                  <p className="text-justify text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
+                  <p className="text-left text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
                     {activeModalApp.summary}
                   </p>
 
@@ -523,7 +523,7 @@ const ApplicationsSection = () => {
                       <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide block mb-1">
                         Recommended Hardware
                       </span>
-                      <p className="text-justify text-xs sm:text-sm font-bold text-slate-800">
+                      <p className="text-left text-xs sm:text-sm font-bold text-slate-800">
                         {activeModalApp.recommendedHardware}
                       </p>
                     </div>
@@ -532,7 +532,7 @@ const ApplicationsSection = () => {
                       <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide block mb-1">
                         Typical Sectors & Deployments
                       </span>
-                      <p className="text-justify text-xs sm:text-sm font-semibold text-slate-700">
+                      <p className="text-left text-xs sm:text-sm font-semibold text-slate-700">
                         {activeModalApp.typicalSectors}
                       </p>
                     </div>

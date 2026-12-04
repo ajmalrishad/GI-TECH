@@ -71,10 +71,10 @@ const Portfolio = () => {
       : portfolioItems.filter((item) => item.category === activeFilter);
 
   return (
-    <section id="projects-section" className="py-20 bg-slate-50 border-t border-slate-200/80 w-full overflow-hidden">
+    <section id="projects-section" className="py-14 sm:py-20 bg-slate-50 border-t border-slate-200/80 w-full overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
           <span className="inline-block text-xs sm:text-sm uppercase tracking-widest font-bold text-primary mb-2">
             Engineering Portfolio
           </span>
@@ -86,22 +86,22 @@ const Portfolio = () => {
             A glimpse into custom panels, drive retrofits, and smart building
             systems engineered and commissioned by GI Tech.
           </p>
+        </div>
 
-          {/* Filter Buttons */}
-          <div className="flex items-center gap-2.5 mt-8 overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap sm:justify-center no-scrollbar">
-            {filters.map((f) => (
-              <button
-                key={f.key}
-                onClick={() => setActiveFilter(f.key)}
-                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap ${activeFilter === f.key
-                  ? "bg-primary text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-              >
-                {f.name}
-              </button>
-            ))}
-          </div>
+        {/* Filter Buttons */}
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-12">
+          {filters.map((f) => (
+            <button
+              key={f.key}
+              onClick={() => setActiveFilter(f.key)}
+              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap ${activeFilter === f.key
+                ? "bg-primary text-white shadow-sm"
+                : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                }`}
+            >
+              {f.name}
+            </button>
+          ))}
         </div>
 
         {/* Projects Grid */}
@@ -132,7 +132,7 @@ const Portfolio = () => {
                   <h3 className="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-justify text-sm sm:text-base text-slate-600 mt-2 leading-relaxed font-normal">
+                  <p className="text-left text-sm sm:text-base text-slate-600 mt-2 leading-relaxed font-normal">
                     {item.description}
                   </p>
                 </div>

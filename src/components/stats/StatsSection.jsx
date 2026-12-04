@@ -10,7 +10,7 @@ const StatsSection = () => {
   }, []);
 
   return (
-    <section id="about" className="py-20 bg-slate-50 border-y border-slate-100 w-full overflow-hidden">
+    <section id="about" className="py-14 sm:py-20 bg-slate-50 border-y border-slate-100 w-full overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Professional Industrial Graphic */}
@@ -65,7 +65,7 @@ const StatsSection = () => {
               <div className="w-16 h-1 bg-primary my-3 rounded-full"></div>
             </div>
 
-            <p className="text-justify text-base sm:text-xl text-slate-800 leading-relaxed font-normal">
+            <p className="text-left text-base sm:text-xl text-slate-800 leading-relaxed font-normal">
               GI Tech is a leading industrial automation and VFD supplier in Dubai & the UAE,
               providing authorized supply of Variable Frequency Drives (VFD in Dubai), high-efficiency
               frequency inverters & frequency converters (0.37kW to 355kW), and turnkey drive solutions.
@@ -73,7 +73,7 @@ const StatsSection = () => {
               cutting energy consumption by up to 50%.
             </p>
 
-            <p className="text-justify text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className="text-left text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
               Founded in 2011, GI Tech maintains extensive local UAE stock with fast GCC dispatch and dedicated engineer support.
               We are official distributors of Invertek Drives (Optidrive), KEB COMBIVERT motion inverters,
               Aucom soft starters, Kendrion brakes, and VOGEL precision gearboxes—with IP20, IP55, and IP66 enclosures engineered for high-ambient
@@ -102,69 +102,77 @@ const StatsSection = () => {
             </div>
 
             {/* Numerical Stats Counters */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-200">
-              <div className="p-3 bg-white rounded-xl border border-slate-200/70 shadow-2xs text-center sm:text-left">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-slate-200">
+              <div className="p-3 bg-white rounded-xl border border-slate-200/70 shadow-sm text-center sm:text-left">
                 <div className="flex items-center justify-center sm:justify-start gap-1.5 text-primary mb-1">
-                  <FaUsers size={18} />
-                  <span
-                    data-purecounter-start="0"
-                    data-purecounter-end="250"
-                    data-purecounter-duration="1.5"
-                    className="purecounter text-2xl sm:text-3xl font-extrabold text-slate-900"
-                  >
-                    250
-                  </span>
-                  <span className="text-primary font-bold text-lg sm:text-xl">+</span>
+                  <FaUsers size={18} className="shrink-0" />
+                  <div className="flex items-baseline gap-0.5">
+                    <span
+                      data-purecounter-start="0"
+                      data-purecounter-end="250"
+                      data-purecounter-duration="1.5"
+                      className="purecounter text-2xl sm:text-3xl font-extrabold text-slate-900"
+                    >
+                      250
+                    </span>
+                    <span className="text-primary font-bold text-lg sm:text-xl">+</span>
+                  </div>
                 </div>
-                <p className="text-sm text-slate-600 font-medium">Happy Clients</p>
+                <p className="text-xs sm:text-sm text-slate-600 font-medium">Happy Clients</p>
               </div>
 
-              <div className="p-3 bg-white rounded-xl border border-slate-200/70 shadow-2xs text-center sm:text-left">
+              <div className="p-3 bg-white rounded-xl border border-slate-200/70 shadow-sm text-center sm:text-left">
                 <div className="flex items-center justify-center sm:justify-start gap-1.5 text-primary mb-1">
-                  <FaProjectDiagram size={18} />
-                  <span
-                    data-purecounter-start="0"
-                    data-purecounter-end="520"
-                    data-purecounter-duration="1.5"
-                    className="purecounter text-2xl sm:text-3xl font-extrabold text-slate-900"
-                  >
-                    520
-                  </span>
-                  <span className="text-primary font-bold text-lg sm:text-xl">+</span>
+                  <FaProjectDiagram size={18} className="shrink-0" />
+                  <div className="flex items-baseline gap-0.5">
+                    <span
+                      data-purecounter-start="0"
+                      data-purecounter-end="520"
+                      data-purecounter-duration="1.5"
+                      className="purecounter text-2xl sm:text-3xl font-extrabold text-slate-900"
+                    >
+                      520
+                    </span>
+                    <span className="text-primary font-bold text-lg sm:text-xl">+</span>
+                  </div>
                 </div>
-                <p className="text-sm text-slate-600 font-medium">Projects Done</p>
+                <p className="text-xs sm:text-sm text-slate-600 font-medium">Projects Done</p>
               </div>
 
-              <div className="p-3 bg-white rounded-xl border border-slate-200/70 shadow-2xs text-center sm:text-left">
+              <div className="p-3 bg-white rounded-xl border border-slate-200/70 shadow-sm text-center sm:text-left">
                 <div className="flex items-center justify-center sm:justify-start gap-1.5 text-primary mb-1">
-                  <FaHeadset size={18} />
-                  <span
-                    data-purecounter-start="0"
-                    data-purecounter-end="1400"
-                    data-purecounter-duration="1.5"
-                    className="purecounter text-2xl sm:text-3xl font-extrabold text-slate-900"
-                  >
-                    1400
-                  </span>
-                  <span className="text-primary font-bold text-lg sm:text-xl">+</span>
+                  <FaHeadset size={18} className="shrink-0" />
+                  <div className="flex items-baseline gap-0.5">
+                    <span
+                      data-purecounter-start="0"
+                      data-purecounter-end="1400"
+                      data-purecounter-duration="1.5"
+                      className="purecounter text-2xl sm:text-3xl font-extrabold text-slate-900"
+                    >
+                      1400
+                    </span>
+                    <span className="text-primary font-bold text-lg sm:text-xl">+</span>
+                  </div>
                 </div>
-                <p className="text-sm text-slate-600 font-medium">Support Hours</p>
+                <p className="text-xs sm:text-sm text-slate-600 font-medium">Support Hours</p>
               </div>
 
-              <div className="p-3 bg-white rounded-xl border border-slate-200/70 shadow-2xs text-center sm:text-left">
+              <div className="p-3 bg-white rounded-xl border border-slate-200/70 shadow-sm text-center sm:text-left">
                 <div className="flex items-center justify-center sm:justify-start gap-1.5 text-primary mb-1">
-                  <FaAward size={18} />
-                  <span
-                    data-purecounter-start="0"
-                    data-purecounter-end="15"
-                    data-purecounter-duration="1.5"
-                    className="purecounter text-2xl sm:text-3xl font-extrabold text-slate-900"
-                  >
-                    15
-                  </span>
-                  <span className="text-primary font-bold text-lg sm:text-xl">+</span>
+                  <FaAward size={18} className="shrink-0" />
+                  <div className="flex items-baseline gap-0.5">
+                    <span
+                      data-purecounter-start="0"
+                      data-purecounter-end="15"
+                      data-purecounter-duration="1.5"
+                      className="purecounter text-2xl sm:text-3xl font-extrabold text-slate-900"
+                    >
+                      15
+                    </span>
+                    <span className="text-primary font-bold text-lg sm:text-xl">+</span>
+                  </div>
                 </div>
-                <p className="text-sm text-slate-600 font-medium">Years Active</p>
+                <p className="text-xs sm:text-sm text-slate-600 font-medium">Years Active</p>
               </div>
             </div>
           </div>

@@ -63,10 +63,10 @@ const Testimonials = () => {
   };
 
   return (
-    <section className="py-20 bg-white border-t border-slate-100 w-full overflow-hidden">
+    <section className="py-14 sm:py-20 bg-white border-t border-slate-100 w-full overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <span className="inline-block text-xs sm:text-sm uppercase tracking-widest font-bold text-primary mb-2">
             Proven Customer Trust
           </span>

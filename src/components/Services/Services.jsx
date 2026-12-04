@@ -91,10 +91,10 @@ const industriesData = [
 
 const Services = () => {
   return (
-    <section id="industries" className="py-20 bg-white w-full overflow-hidden">
+    <section id="industries" className="py-14 sm:py-20 bg-white w-full overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <span className="inline-block text-xs sm:text-sm uppercase tracking-widest font-bold text-primary mb-2">
             Tailored Industry Expertise
           </span>
@@ -109,14 +109,14 @@ const Services = () => {
         </div>
 
         {/* Flagship Industry Solutions - 3 Key Highlights */}
-        <div className="mb-16">
-          <div className="flex items-center justify-between mb-6">
+        <div className="mb-14 sm:mb-16">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
             <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
               Flagship Industry Solutions
             </h3>
             <Link
               to="/automation"
-              className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1.5"
+              className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap"
             >
               Explore all automation solutions <FaArrowRight size={12} />
             </Link>
@@ -130,27 +130,29 @@ const Services = () => {
                   key={index}
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.2 }}
-                  className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-7 rounded-2xl shadow-lg border border-slate-700/60 relative overflow-hidden group"
+                  className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-7 rounded-2xl shadow-lg border border-slate-700/60 relative overflow-hidden group flex flex-col"
                 >
                   <div className="absolute top-0 right-0 w-36 h-36 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-all"></div>
 
-                  <div className="relative z-10 space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="p-3 bg-blue-500/20 text-blue-400 rounded-xl border border-blue-400/20">
-                        <IconComp size={24} />
+                  <div className="relative z-10 flex flex-col flex-1 justify-between space-y-4">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="p-3 bg-blue-500/20 text-blue-400 rounded-xl border border-blue-400/20 shrink-0">
+                          <IconComp size={24} />
+                        </div>
+                        <span className="text-xs font-semibold tracking-wider uppercase text-blue-300 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-400/20 whitespace-nowrap">
+                          {sol.badge}
+                        </span>
                       </div>
-                      <span className="text-xs font-semibold tracking-wider uppercase text-blue-300 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-400/20">
-                        {sol.badge}
-                      </span>
+
+                      <h4 className="text-xl sm:text-2xl font-bold text-white group-hover:text-blue-300 transition-colors">
+                        {sol.title}
+                      </h4>
+
+                      <p className="text-left text-sm sm:text-base text-slate-300 leading-relaxed font-light">
+                        {sol.description}
+                      </p>
                     </div>
-
-                    <h4 className="text-xl sm:text-2xl font-bold text-white group-hover:text-blue-300 transition-colors">
-                      {sol.title}
-                    </h4>
-
-                    <p className="text-justify text-sm sm:text-base text-slate-300 leading-relaxed font-light">
-                      {sol.description}
-                    </p>
 
                     <div className="pt-2">
                       <Link
@@ -178,7 +180,7 @@ const Services = () => {
             >
               <div className="space-y-4">
                 <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-xl bg-white border border-slate-200/90 p-2 flex items-center justify-center shadow-2xs">
+                  <div className="w-14 h-14 shrink-0 rounded-xl bg-white border border-slate-200/90 p-2 flex items-center justify-center shadow-sm">
                     <img loading="lazy" decoding="async"
                       src={item.img}
                       alt={item.name}
@@ -190,7 +192,7 @@ const Services = () => {
                   </h3>
                 </div>
 
-                <p className="text-justify text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p className="text-left text-sm sm:text-base text-slate-600 leading-relaxed">
                   {item.description}
                 </p>
               </div>

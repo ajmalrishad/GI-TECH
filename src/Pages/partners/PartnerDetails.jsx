@@ -157,10 +157,10 @@ const PartnerDetails = () => {
                 <FaTimes size={20} />
               </button>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 pr-10">
                 <div className="flex items-center gap-4">
                   {activePartnerModal.logo ? (
-                    <div className="w-20 h-20 rounded-2xl bg-slate-50 border border-slate-200 p-2.5 flex items-center justify-center shrink-0">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border border-slate-200 p-2.5 flex items-center justify-center shrink-0">
                       <img
                         src={activePartnerModal.logo}
                         alt={activePartnerModal.name}
@@ -168,12 +168,12 @@ const PartnerDetails = () => {
                       />
                     </div>
                   ) : (
-                    <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-50 to-blue-50 border border-blue-200 p-2.5 flex items-center justify-center shrink-0">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-50 to-blue-50 border border-blue-200 p-2.5 flex items-center justify-center shrink-0">
                       <FaSolarPanel size={32} className="text-amber-500" />
                     </div>
                   )}
                   <div>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    <h3 className="text-xl sm:text-3xl font-extrabold text-slate-900">
                       {activePartnerModal.name}
                     </h3>
                     <p className="text-sm font-semibold text-primary mt-0.5">

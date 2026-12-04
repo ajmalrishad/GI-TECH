@@ -158,38 +158,38 @@ const Navbar = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100 py-2.5 sm:py-3"
-          : "bg-white/95 backdrop-blur-sm border-b border-slate-100/70 py-3 sm:py-4"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3 ${isScrolled
+          ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100"
+          : "bg-white/95 backdrop-blur-sm border-b border-slate-100/70"
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2 lg:gap-4">
             {/* Logo */}
             <Link
               to="/"
               onClick={(e) => handleNavClick({ path: "/" }, e)}
-              className="flex items-center gap-3 group"
+              className="flex items-center gap-3 shrink-0 group"
             >
               <img
                 src={Logo}
                 alt="GI Tech Logo"
-                className="h-10 sm:h-12 md:h-13 w-auto object-contain transition-transform group-hover:scale-105"
+                className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105"
               />
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
+            <nav className="hidden xl:flex items-center space-x-1">
               {menuItems.map((item, idx) => (
                 <div
                   key={idx}
-                  className="relative group py-2"
+                  className="relative group py-1"
                   onMouseEnter={() => setActiveDropdown(idx)}
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
                   <button
                     onClick={(e) => handleNavClick(item, e)}
-                    className={`flex items-center gap-1.5 px-3 py-2 text-[15px] font-semibold rounded-md transition-colors cursor-pointer ${location.pathname === item.path
+                    className={`flex items-center gap-1.5 px-3 py-2 text-[15px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${location.pathname === item.path
                       ? "text-primary font-bold bg-blue-50/60"
                       : "text-slate-700 hover:text-primary hover:bg-slate-50"
                       }`}
@@ -227,7 +227,7 @@ const Navbar = () => {
             </nav>
 
             {/* Right Action Area */}
-            <div className="flex items-center gap-2 sm:gap-3.5">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               {/* Cart Icon */}
               <Link
                 to="/cart"
@@ -246,7 +246,7 @@ const Navbar = () => {
               {/* Desktop Request Quote Button */}
               <Link
                 to="/contact"
-                className="hidden sm:inline-flex items-center justify-center px-8 py-2.5 min-w-[175px] text-sm font-bold text-white bg-primary hover:bg-primaryHover rounded-xl shadow-sm hover:shadow-md transition-all duration-200 text-center tracking-wide"
+                className="hidden sm:inline-flex items-center justify-center px-5 xl:px-6 py-2.5 text-sm font-bold text-white bg-primary hover:bg-primaryHover rounded-xl shadow-sm hover:shadow-md transition-all duration-200 text-center tracking-wide whitespace-nowrap shrink-0"
               >
                 Request a Quote
               </Link>
@@ -254,7 +254,7 @@ const Navbar = () => {
               {/* Mobile Hamburger Toggle */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2.5 text-slate-700 hover:text-primary rounded-lg focus:outline-none"
+                className="xl:hidden p-2.5 text-slate-700 hover:text-primary rounded-lg focus:outline-none"
                 aria-label="Toggle navigation menu"
               >
                 {mobileMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
@@ -266,7 +266,7 @@ const Navbar = () => {
 
       {/* Mobile Navigation Drawer & Backdrop */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 xl:hidden">
           {/* Dimmed Backdrop */}
           <div
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-md transition-opacity"

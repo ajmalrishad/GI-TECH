@@ -86,7 +86,7 @@ const ProductSection = () => {
         );
 
   return (
-    <section id="products" className="py-20 bg-slate-50 border-t border-slate-100 w-full overflow-hidden">
+    <section id="products" className="py-14 sm:py-20 bg-slate-50 border-t border-slate-100 w-full overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Toast alert */}
         <AnimatePresence>
@@ -95,7 +95,7 @@ const ProductSection = () => {
               initial={{ opacity: 0, y: -20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 0.95 }}
-              className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-800"
+              className="fixed bottom-24 right-4 sm:right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-800 max-w-[calc(100vw-2rem)]"
             >
               <div className="p-2 bg-emerald-500/20 text-emerald-400 rounded-lg">
                 <FaShoppingCart size={16} />
@@ -114,7 +114,7 @@ const ProductSection = () => {
         </AnimatePresence>
 
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
           <span className="inline-block text-xs uppercase tracking-widest font-bold text-primary mb-2">
             Engineered Automation Systems • UAE & Dubai
           </span>
@@ -128,29 +128,29 @@ const ProductSection = () => {
             frequency inverters & frequency converters, servo systems, intelligent soft starters,
             and precision gearboxes. UAE stock available — fast dispatch across GCC. Click any brand for full product lines & specs.
           </p>
+        </div>
 
-          {/* Filter Pills */}
-          <div className="flex items-center gap-2.5 mt-8 overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap sm:justify-center no-scrollbar">
-            {[
-              { id: "all", label: "All Products" },
-              { id: "drives", label: "Drives & Soft Starters" },
-              { id: "motion", label: "Motion & Braking" },
-              { id: "gearboxes", label: "Precision Gearboxes" },
-              { id: "solar", label: "Solar Pumping" },
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
-                  selectedCategory === cat.id
-                    ? "bg-primary text-white shadow-sm"
-                    : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
+        {/* Filter Pills - Wider container keeps all 5 desktop pills cleanly on 1 centered row & wraps cleanly on mobile */}
+        <div className="max-w-5xl mx-auto mb-10 sm:mb-12 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          {[
+            { id: "all", label: "All Products" },
+            { id: "drives", label: "Drives & Soft Starters" },
+            { id: "motion", label: "Motion & Braking" },
+            { id: "gearboxes", label: "Precision Gearboxes" },
+            { id: "solar", label: "Solar Pumping" },
+          ].map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
+                selectedCategory === cat.id
+                  ? "bg-primary text-white shadow-sm"
+                  : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+              }`}
+            >
+              {cat.label}
+            </button>
+          ))}
         </div>
 
         {/* Products Grid: 1. Invertek, 2. KEB, 3. Aucom, 4. Kendrion, 5. Vogel, 6. Solar Pumping Solutions */}
@@ -165,10 +165,10 @@ const ProductSection = () => {
               className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col overflow-hidden group"
             >
               {/* Product Image Area */}
-              <div className="relative bg-gradient-to-b from-slate-50 to-slate-100/70 p-6 h-64 flex items-center justify-center overflow-hidden border-b border-slate-100">
+              <div className="relative bg-gradient-to-b from-slate-50 to-slate-100/70 pt-14 px-6 pb-5 h-64 flex items-center justify-center overflow-hidden border-b border-slate-100">
                 {/* Brand Logo Badge */}
                 {brand.logo ? (
-                  <div className="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur-xs p-1.5 px-3 rounded-lg border border-slate-200/80 shadow-2xs max-w-[140px] h-8 flex items-center justify-center">
+                  <div className="absolute top-3.5 left-4 z-10 bg-white/95 p-1.5 px-3 rounded-lg border border-slate-200/80 shadow-sm max-w-[140px] h-8 flex items-center justify-center">
                     <img loading="lazy" decoding="async"
                       src={brand.logo}
                       alt={brand.name}
@@ -176,7 +176,7 @@ const ProductSection = () => {
                     />
                   </div>
                 ) : (
-                  <div className="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur-xs p-1 px-3 rounded-lg border border-blue-200/80 shadow-2xs h-8 flex items-center gap-1.5 text-xs font-bold text-primary">
+                  <div className="absolute top-3.5 left-4 z-10 bg-white/95 p-1 px-3 rounded-lg border border-blue-200/80 shadow-sm h-8 flex items-center gap-1.5 text-xs font-bold text-primary">
                     <FaSolarPanel size={13} className="text-amber-500" />
                     <span>Solar Pumping</span>
                   </div>
@@ -185,7 +185,7 @@ const ProductSection = () => {
                 <img loading="lazy" decoding="async"
                   src={brand.image}
                   alt={brand.name}
-                  className="max-h-48 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+                  className="max-h-40 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
                 />
 
                 <button
@@ -198,49 +198,51 @@ const ProductSection = () => {
               </div>
 
               {/* Product Info */}
-              <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
-                <div>
+              <div className="p-6 flex flex-col flex-1">
+                <div className="mb-4">
                   <p className="text-xs sm:text-sm font-bold text-primary uppercase tracking-wider mb-1">
                     {brand.category}
                   </p>
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-primary transition-colors">
                     {brand.name}
                   </h3>
-                  <p className="text-justify text-sm sm:text-base text-slate-600 mt-2 leading-relaxed font-normal line-clamp-3">
+                  <p className="text-left text-sm sm:text-base text-slate-600 mt-2 leading-relaxed font-normal">
                     {brand.description}
                   </p>
                 </div>
 
-                {/* Highlights List */}
-                <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-                  <p className="text-justify text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 mb-2">
-                    Key Features & Solutions:
-                  </p>
-                  <ul className="space-y-1.5">
-                    {brand.highlights.slice(0, 3).map((item, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700 font-medium">
-                        <FaCheck className="text-primary mt-1 shrink-0" size={12} />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {/* Highlights List & CTA anchored cleanly to card bottom */}
+                <div className="mt-auto space-y-4">
+                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <p className="text-left text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      Key Features & Solutions:
+                    </p>
+                    <ul className="space-y-1.5">
+                      {brand.highlights.slice(0, 3).map((item, i) => (
+                        <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700 font-medium">
+                          <FaCheck className="text-primary mt-1 shrink-0" size={12} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-                {/* Card Action Buttons */}
-                <div className="pt-2 flex items-center gap-2.5">
-                  <button
-                    onClick={() => handleAddToCart(brand)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary hover:bg-primaryHover text-white text-sm font-bold rounded-lg shadow-2xs hover:shadow transition-all cursor-pointer"
-                  >
-                    <FaShoppingCart size={14} />
-                    <span>Inquire / Add</span>
-                  </button>
-                  <button
-                    onClick={() => setActiveModalBrand(brand)}
-                    className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg transition-colors cursor-pointer"
-                  >
-                    Details
-                  </button>
+                  {/* Card Action Buttons */}
+                  <div className="pt-1 flex items-center gap-2.5">
+                    <button
+                      onClick={() => handleAddToCart(brand)}
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary hover:bg-primaryHover text-white text-sm font-bold rounded-lg shadow-sm hover:shadow transition-all cursor-pointer"
+                    >
+                      <FaShoppingCart size={14} />
+                      <span>Inquire / Add</span>
+                    </button>
+                    <button
+                      onClick={() => setActiveModalBrand(brand)}
+                      className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg transition-colors cursor-pointer"
+                    >
+                      Details
+                    </button>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -266,10 +268,10 @@ const ProductSection = () => {
                 </button>
 
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 pr-10">
                   <div className="flex items-center gap-4">
                     {activeModalBrand.logo ? (
-                      <div className="w-20 h-20 rounded-2xl bg-slate-50 border border-slate-200 p-2.5 flex items-center justify-center shrink-0">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border border-slate-200 p-2.5 flex items-center justify-center shrink-0">
                         <img loading="lazy" decoding="async"
                           src={activeModalBrand.logo}
                           alt={activeModalBrand.name}
@@ -277,16 +279,16 @@ const ProductSection = () => {
                         />
                       </div>
                     ) : (
-                      <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-50 to-blue-50 border border-blue-200 p-2.5 flex items-center justify-center shrink-0">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-50 to-blue-50 border border-blue-200 p-2.5 flex items-center justify-center shrink-0">
                         <FaSolarPanel size={32} className="text-amber-500" />
                       </div>
                     )}
                     <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-xl sm:text-3xl font-extrabold text-slate-900">
                           {activeModalBrand.name}
                         </h3>
-                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
                           Official Partner
                         </span>
                       </div>
@@ -311,7 +313,7 @@ const ProductSection = () => {
 
                 {/* Description */}
                 <div className="py-5">
-                  <p className="text-justify text-base text-slate-700 leading-relaxed font-normal">
+                  <p className="text-left text-base text-slate-700 leading-relaxed font-normal">
                     {activeModalBrand.description}
                   </p>
                 </div>
@@ -352,7 +354,7 @@ const ProductSection = () => {
                             {prod.headline}
                           </span>
                         </div>
-                        <p className="text-justify text-sm text-slate-600 font-normal leading-relaxed mb-3">
+                        <p className="text-left text-sm text-slate-600 font-normal leading-relaxed mb-3">
                           {prod.details}
                         </p>
                         {prod.specs && (

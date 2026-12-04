@@ -60,13 +60,13 @@ const ContactUs = ({ isPage = false }) => {
     <section
       id="contact"
       className={`bg-white border-t border-slate-100 w-full overflow-hidden ${
-        isPage ? "py-12 sm:py-16" : "py-20"
+        isPage ? "py-10 sm:py-16" : "py-14 sm:py-20"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header (rendered on homepage; streamlined if on /contact page) */}
         {!isPage && (
-          <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <span className="inline-block text-xs sm:text-sm uppercase tracking-widest font-bold text-primary mb-2">
               Let's Collaborate
             </span>
@@ -102,7 +102,7 @@ const ContactUs = ({ isPage = false }) => {
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                   GI Tech
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed font-normal mt-1.5 min-h-[44px]">
+                <p className="text-sm text-slate-600 leading-relaxed font-normal mt-1.5 lg:min-h-[44px]">
                   Certified automation engineering, drive retrofit, and control panel integration desk in Sharjah Airport International Freezone.
                 </p>
               </div>
@@ -248,7 +248,7 @@ const ContactUs = ({ isPage = false }) => {
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                   Request a Project Quote
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed font-normal mt-1.5 min-h-[44px]">
+                <p className="text-sm text-slate-600 leading-relaxed font-normal mt-1.5 lg:min-h-[44px]">
                   Submit your technical specifications below. Your requirements will be directly formatted and forwarded to our senior engineering desk via WhatsApp for rapid review.
                 </p>
               </div>
@@ -413,12 +413,12 @@ const ContactUs = ({ isPage = false }) => {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
               <a
                 href={GOOGLE_MAPS_SEARCH_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primaryHover text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary hover:bg-primaryHover text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs transition-all cursor-pointer whitespace-nowrap"
               >
                 <FaExternalLinkAlt size={12} />
                 <span>Open in Google Maps / Directions</span>

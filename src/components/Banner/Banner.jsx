@@ -31,7 +31,7 @@ const reasons = [
 
 const Banner = () => {
   return (
-    <section id="why-gi-tech" className="py-20 bg-slate-900 text-white relative overflow-hidden">
+    <section id="why-gi-tech" className="py-14 sm:py-20 bg-slate-900 text-white relative overflow-hidden">
       {/* Ambient background glow */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-[140px] pointer-events-none"></div>
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none"></div>
@@ -66,7 +66,7 @@ const Banner = () => {
                 Why GI Tech?
               </h2>
               <div className="w-16 h-1 bg-blue-500 my-3 rounded-full"></div>
-              <p className="text-justify text-base sm:text-xl text-slate-300 leading-relaxed font-light mt-3">
+              <p className="text-left text-base sm:text-xl text-slate-300 leading-relaxed font-light mt-3">
                 GI Tech is your trusted partner in industrial and commercial
                 automation. We combine engineering excellence with global brand
                 sourcing to deliver reliable, energy-saving, and future-proof systems.
@@ -94,7 +94,7 @@ const Banner = () => {
                         {r.title}
                       </h4>
                     </div>
-                    <p className="text-justify text-sm text-slate-300 leading-relaxed">
+                    <p className="text-left text-sm text-slate-300 leading-relaxed">
                       {r.description}
                     </p>
                   </motion.div>

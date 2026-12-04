@@ -139,12 +139,12 @@ const AutomationServices = () => {
                       {sol.title}
                     </h3>
 
-                    <p className="text-justify text-sm text-slate-600 leading-relaxed font-normal">
+                    <p className="text-left text-sm text-slate-600 leading-relaxed font-normal">
                       {sol.description}
                     </p>
 
                     <div className="pt-3 border-t border-slate-100">
-                      <p className="text-justify text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      <p className="text-left text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
                         System Highlights:
                       </p>
                       <ul className="space-y-2 text-xs text-slate-700">
@@ -179,7 +179,7 @@ const AutomationServices = () => {
             <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
               Specialized Automation Modules
             </h3>
-            <p className="text-justify text-xs sm:text-sm text-slate-600 mt-2">
+            <p className="text-center text-xs sm:text-sm text-slate-600 mt-2">
               Modular hardware and software building blocks integrated into your
               facility.
             </p>
@@ -191,7 +191,7 @@ const AutomationServices = () => {
               return (
                 <div
                   key={idx}
-                  className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs space-y-3"
+                  className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3"
                 >
                   <div className="p-2.5 bg-slate-100 text-slate-700 rounded-xl w-fit">
                     <Icon size={20} />
@@ -199,7 +199,7 @@ const AutomationServices = () => {
                   <h4 className="text-base font-bold text-slate-900">
                     {item.title}
                   </h4>
-                  <p className="text-justify text-xs text-slate-600 leading-relaxed">
+                  <p className="text-left text-xs text-slate-600 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
