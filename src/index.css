@@ -34,6 +34,7 @@ span, a, div {
 html {
   font-size: 17px;
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   overflow-x: hidden;
   width: 100%;
   max-width: 100vw;

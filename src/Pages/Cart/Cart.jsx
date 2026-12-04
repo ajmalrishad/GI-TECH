@@ -131,7 +131,7 @@ const Cart = () => {
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
               Explore our range of Invertek VFDs, KEB motion controllers, Aucom soft starters,
-              Kendrion brakes, VOGEL precision gearboxes, and solar pumping systems.
+              Kendrion servo brakes, INTORQ safety brakes, VOGEL precision gearboxes, and solar pumping systems.
             </p>
             <div className="pt-2">
               <button

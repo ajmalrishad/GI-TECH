@@ -23,7 +23,8 @@ const brandLinks = [
   { name: "Invertek Drives (VFDs)", path: "/#products" },
   { name: "KEB Automation Systems", path: "/#products" },
   { name: "Aucom Soft Starters", path: "/#products" },
-  { name: "Kendrion Intorq Brakes", path: "/#products" },
+  { name: "INTORQ Safety Brakes", path: "/#products" },
+  { name: "Kendrion Servo Brakes", path: "/#products" },
   { name: "VOGEL Precision Gearboxes", path: "/#products" },
   { name: "Solar Pumping Solutions", path: "/#products" },
 ];

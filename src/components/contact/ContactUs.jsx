@@ -205,7 +205,7 @@ const ContactUs = ({ isPage = false }) => {
                 <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-100 flex items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2">
                     <FaClock className="text-primary shrink-0" size={14} />
-                    <span className="text-slate-700 font-medium">Mon – Sat: 8:30 AM – 6:30 PM (GST)</span>
+                    <span className="text-slate-700 font-medium">Mon – Fri: 8:30 AM – 5:00 PM (GST)</span>
                   </div>
                   <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded text-[11px] shrink-0">
                     24/7 Field Support
@@ -350,7 +350,8 @@ const ContactUs = ({ isPage = false }) => {
                           <option value="Invertek Drives (VFDs)">Invertek Drives (VFDs)</option>
                           <option value="KEB Automation Systems">KEB Automation Systems</option>
                           <option value="Aucom Soft Starters">Aucom Soft Starters</option>
-                          <option value="Kendrion Intorq Brakes & Clutches">Kendrion Intorq Brakes & Clutches</option>
+                          <option value="INTORQ Spring-Applied Brakes">INTORQ Spring-Applied Brakes</option>
+                          <option value="Kendrion Brakes & Clutches">Kendrion Brakes & Clutches</option>
                           <option value="VOGEL Precision Gearboxes & Drive Systems">VOGEL Precision Gearboxes & Drive Systems</option>
                           <option value="Solar Pumping Solutions">Solar Pumping Solutions</option>
                           <option value="FAN (Ventilation equipment & blowers)">FAN (Ventilation equipment & blowers)</option>

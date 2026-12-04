@@ -298,7 +298,7 @@ export const applicationsData = [
       "Integrated Safe Limited Speed (SLS) and Safe Torque Off (STO)",
       "High-resolution optical laser feedback positioning",
     ],
-    recommendedHardware: "KEB COMBIVERT F6 / Kendrion Intorq BFK458",
+    recommendedHardware: "KEB COMBIVERT F6 / INTORQ BFK458",
     typicalSectors: "Pharmaceutical warehouses, automotive parts distribution, automated cold storage",
   },
 ];

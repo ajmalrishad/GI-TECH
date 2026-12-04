@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { HashRouter as Router, Routes, Route } from "react-router-dom";
+import { HashRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout/Layout";
 import Hero from "./components/Hero/Hero";
 import GlobalPartners from "./components/Partners/Globalpartners";
@@ -60,6 +60,7 @@ const App = () => {
             <Route path="/applications" element={<Layout><ApplicationsSection /></Layout>} />
             <Route path="/partner" element={<Layout><PartnerDetails /></Layout>} />
             <Route path="/cart" element={<Layout><Cart /></Layout>} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
       </div>

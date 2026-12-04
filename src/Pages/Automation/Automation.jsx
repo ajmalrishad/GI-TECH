@@ -14,6 +14,7 @@ import {
 // The 3 primary Industry Solutions from user prompt
 const coreIndustrySolutions = [
   {
+    id: "industrial",
     title: "Industrial Automation",
     description:
       "From motor control to process optimization, GI Tech delivers scalable automation systems tailored to your plant’s needs.",
@@ -27,6 +28,7 @@ const coreIndustrySolutions = [
     ],
   },
   {
+    id: "building",
     title: "Building Automation",
     description:
       "Smart solutions for HVAC, lighting, access control, and energy management—integrated for seamless building operations.",
@@ -40,6 +42,7 @@ const coreIndustrySolutions = [
     ],
   },
   {
+    id: "water",
     title: "Water & Wastewater",
     description:
       "Robust automation for pumping stations, filtration systems, and treatment plants with real-time monitoring and control.",
@@ -121,6 +124,7 @@ const AutomationServices = () => {
               return (
                 <motion.div
                   key={idx}
+                  id={sol.id}
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.2 }}
                   className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-xl p-8 flex flex-col justify-between"
@@ -174,7 +178,7 @@ const AutomationServices = () => {
         </div>
 
         {/* Specialized Technologies Grid */}
-        <div className="pt-8 border-t border-slate-200">
+        <div id="specialized" className="pt-8 border-t border-slate-200">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
               Specialized Automation Modules

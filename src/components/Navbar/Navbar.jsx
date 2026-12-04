@@ -20,19 +20,17 @@ import Logo from "../../assets/logos/gitech-logo.png";
 
 const menuItems = [
   { name: "Home", path: "/", icon: FaHome },
-  { name: "Products", path: "section:products", icon: FaCogs },
-  { name: "Applications", path: "section:applications", icon: FaIndustry },
+  { name: "Products", path: "/#products", icon: FaCogs },
+  { name: "Applications", path: "/#applications", icon: FaIndustry },
   {
     name: "Solutions",
     path: "/automation",
     icon: FaIndustry,
     subItems: [
-      { name: "Applications & Solutions", path: "section:applications" },
-      { name: "All Industry Solutions", path: "/automation" },
-      { name: "Industrial Automation", path: "/automation" },
-      { name: "Building Automation (BMS)", path: "/automation" },
-      { name: "Water & Wastewater Treatment", path: "/automation" },
-      { name: "HVAC & Energy Optimization", path: "/automation" },
+      { name: "Industrial Automation", path: "/automation#industrial" },
+      { name: "Building Automation (BMS)", path: "/automation#building" },
+      { name: "Water & Wastewater Treatment", path: "/automation#water" },
+      { name: "HVAC & Energy Optimization", path: "/#industries" },
     ],
   },
   {
@@ -40,11 +38,10 @@ const menuItems = [
     path: "/service",
     icon: FaWrench,
     subItems: [
-      { name: "All Technical Services", path: "/service" },
-      { name: "Harmonic Study & Analysis", path: "/service" },
-      { name: "VFD & Servo Repairing", path: "/service" },
-      { name: "Commissioning of Control Panels", path: "/service" },
-      { name: "PLC & Control Panel Troubleshooting", path: "/service" },
+      { name: "Harmonic Study & Analysis", path: "/service#harmonic" },
+      { name: "VFD & Servo Repairing", path: "/service#vfd-repairs" },
+      { name: "Commissioning of Control Panels", path: "/service#commissioning" },
+      { name: "PLC & Control Panel Troubleshooting", path: "/service#plc-troubleshooting" },
     ],
   },
   { name: "Projects", path: "/projects", icon: FaProjectDiagram },
@@ -102,50 +99,69 @@ const Navbar = () => {
   }, [mobileMenuOpen]);
 
   const scrollToSection = (targetId) => {
-    if (location.pathname !== "/") {
-      navigate("/");
-      setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      }, 250);
-    } else {
+    const attemptScroll = (tries = 0) => {
       const el = document.getElementById(targetId);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
       }
+      if (tries < 15) {
+        window.setTimeout(() => attemptScroll(tries + 1), 60);
+      }
+    };
+    attemptScroll();
+  };
+
+  const getIsActive = (item) => {
+    if (item.path === "/") {
+      return (
+        location.pathname === "/" &&
+        !["#products", "#applications", "#industries", "#faq"].includes(location.hash)
+      );
     }
-    setMobileMenuOpen(false);
+    if (item.path === "/#products") {
+      return (
+        location.pathname === "/products" ||
+        (location.pathname === "/" && location.hash === "#products")
+      );
+    }
+    if (item.path === "/#applications") {
+      return (
+        location.pathname === "/applications" ||
+        (location.pathname === "/" && location.hash === "#applications")
+      );
+    }
+    return location.pathname === item.path;
   };
 
   const handleNavClick = (item, e) => {
     e?.preventDefault();
+    setActiveDropdown(null);
+    setMobileMenuOpen(false);
 
     if (item.path === "/") {
-      if (location.pathname === "/") {
+      if (location.pathname === "/" && !location.hash) {
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         navigate("/");
-        window.scrollTo({ top: 0, behavior: "instant" });
       }
-      setMobileMenuOpen(false);
       return;
     }
 
-    if (item.path.startsWith("section:")) {
-      const targetId = item.path.replace("section:", "");
-      scrollToSection(targetId);
+    const [routePath, hashPart] = item.path.split("#");
+    const targetRoute = routePath || "/";
+
+    if (hashPart && location.pathname === targetRoute && location.hash === `#${hashPart}`) {
+      scrollToSection(hashPart);
+      return;
+    }
+
+    if (!hashPart && location.pathname === targetRoute && !location.hash) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
     navigate(item.path);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setMobileMenuOpen(false);
   };
 
   const toggleMobileSubmenu = (name) => {
@@ -187,9 +203,10 @@ const Navbar = () => {
                   onMouseEnter={() => setActiveDropdown(idx)}
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
-                  <button
+                  <Link
+                    to={item.path}
                     onClick={(e) => handleNavClick(item, e)}
-                    className={`flex items-center gap-1.5 px-3 py-2 text-[15px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${location.pathname === item.path
+                    className={`flex items-center gap-1.5 px-3 py-2 text-[15px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${getIsActive(item)
                       ? "text-primary font-bold bg-blue-50/60"
                       : "text-slate-700 hover:text-primary hover:bg-slate-50"
                       }`}
@@ -202,24 +219,23 @@ const Navbar = () => {
                           }`}
                       />
                     )}
-                  </button>
+                  </Link>
 
                   {/* Dropdown Menu */}
                   {item.subItems && activeDropdown === idx && (
-                    <div className="absolute top-full left-0 w-64 bg-white rounded-xl shadow-xl border border-slate-100 py-2 transition-all duration-200 z-50">
-                      {item.subItems.map((sub, sIdx) => (
-                        <Link
-                          key={sIdx}
-                          to={sub.path}
-                          onClick={() => {
-                            setActiveDropdown(null);
-                            window.scrollTo({ top: 0, behavior: "smooth" });
-                          }}
-                          className="block px-4 py-2.5 text-sm text-slate-700 hover:text-primary hover:bg-blue-50/60 transition-colors font-medium"
-                        >
-                          {sub.name}
-                        </Link>
-                      ))}
+                    <div className="absolute top-full left-0 pt-1.5 z-50">
+                      <div className="w-64 bg-white rounded-xl shadow-xl border border-slate-100 py-2 transition-all duration-200">
+                        {item.subItems.map((sub, sIdx) => (
+                          <Link
+                            key={sIdx}
+                            to={sub.path}
+                            onClick={(e) => handleNavClick(sub, e)}
+                            className="block px-4 py-2.5 text-sm text-slate-700 hover:text-primary hover:bg-blue-50/60 transition-colors font-medium"
+                          >
+                            {sub.name}
+                          </Link>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -332,7 +348,7 @@ const Navbar = () => {
                               handleNavClick(item, e);
                             }
                           }}
-                          className={`flex-1 flex items-center gap-3 py-3 px-3.5 text-sm font-semibold text-left transition-colors cursor-pointer ${location.pathname === item.path
+                          className={`flex-1 flex items-center gap-3 py-3 px-3.5 text-sm font-semibold text-left transition-colors cursor-pointer ${getIsActive(item)
                             ? "text-primary font-bold bg-blue-50/50"
                             : "text-slate-700"
                             }`}
@@ -363,10 +379,7 @@ const Navbar = () => {
                             <Link
                               key={sIdx}
                               to={sub.path}
-                              onClick={() => {
-                                setMobileMenuOpen(false);
-                                window.scrollTo({ top: 0, behavior: "smooth" });
-                              }}
+                              onClick={(e) => handleNavClick(sub, e)}
                               className="block py-2 text-xs font-semibold text-slate-600 hover:text-primary active:text-primary"
                             >
                               {sub.name}

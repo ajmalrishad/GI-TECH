@@ -11,7 +11,7 @@ const Layout = ({ children }) => {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       {shouldShowNavbar && <Navbar />}
-      <main className="flex-grow pt-[70px] sm:pt-[78px]">
+      <main className="flex-grow pt-[65px] sm:pt-[78px]">
         {children}
       </main>
       <Footer />

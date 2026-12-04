@@ -2,6 +2,7 @@ import invertekLogo from "../assets/brands/invertek.svg";
 import kebLogo from "../assets/brands/keb.svg";
 import aucomLogo from "../assets/brands/aucom.svg";
 import kendrionLogo from "../assets/brands/kendrion.svg";
+import intorqLogo from "../assets/brands/intorq.svg";
 import vogelLogo from "../assets/brands/vogel.svg";
 import solartechLogo from "../assets/brands/solartech.svg";
 
@@ -9,6 +10,7 @@ import invertek1 from "../assets/Products/invertek1.png";
 import keb1 from "../assets/Products/keb1.png";
 import aucom1 from "../assets/Products/aucom1.png";
 import kendrion1 from "../assets/Products/kendrion1.png";
+import intorq1 from "../assets/Products/intorq1.png";
 import vogel1 from "../assets/Products/vogel1.png";
 import solartech1 from "../assets/Products/solartech1.png";
 
@@ -231,21 +233,21 @@ export const brandDetailsData = [
     ],
   },
   {
-    id: "kendrion",
-    name: "Kendrion Intorq",
+    id: "intorq",
+    name: "INTORQ",
     website: "https://www.kendrion.com/en/products-services/industrial-brakes",
-    category: "Electromagnetic Brakes & Clutches",
-    tag: "Braking & Clutches",
-    logo: kendrionLogo,
-    image: kendrion1,
-    tagline: "Safety Brakes & Electromagnetic Clutches for Precision Motion",
+    category: "Modular Spring-Applied Brakes",
+    tag: "Spring-Applied Brakes",
+    logo: intorqLogo,
+    image: intorq1,
+    tagline: "German-Engineered Modular Spring-Applied Safety Brakes & Clutches",
     description:
-      "Global pioneers in fail-safe electromagnetic brakes and clutches. Trusted internationally for mission-critical holding and emergency stopping in elevators, cranes, and automated machinery.",
+      "Industry-standard modular spring-applied fail-safe brakes trusted globally for reliable holding and emergency stopping in electric motors, elevators, overhead cranes, and wind turbines.",
     highlights: [
       "Modular spring-applied brakes with variable torque adjustments",
       "EN 81-20/50 elevator code compliant redundant braking systems",
-      "High thermal energy absorption and noise-dampened actuation",
-      "Cold-climate and marine-certified corrosion-proof configurations",
+      "High thermal energy absorption and noise-dampened actuation (< 50 dBA)",
+      "Cold-climate (-40°C) and marine-certified C5-M corrosion-proof options",
     ],
     products: [
       {
@@ -270,7 +272,7 @@ export const brandDetailsData = [
         ],
       },
       {
-        series: "Elevator & Escalator Safety Brakes (BFK456 / BFK464)",
+        series: "INTORQ BFK456 / BFK464 Elevator Safety Brakes",
         headline: "Redundant Twin-Circuit Brakes for Passenger Lifts",
         details:
           "Redundant dual-circuit fail-safe brakes providing whisper-quiet operation (< 50 dBA) and compliant with international elevator safety codes.",
@@ -280,13 +282,13 @@ export const brandDetailsData = [
         ],
       },
       {
-        series: "Wind Turbine Dynamic Holding Brakes",
-        headline: "Pitch & Yaw Safety Dynamic Stopping Systems",
+        series: "INTORQ Wind Turbine Pitch & Yaw Brakes",
+        headline: "Dynamic Safety Stopping Systems for Onshore & Offshore Turbines",
         details:
-          "High-capacity electromagnetic brakes for onshore and offshore wind turbines, providing emergency stopping and reliable yaw positioning under extreme gale loads.",
+          "High-capacity electromagnetic spring-applied brakes for wind turbines, providing emergency stopping and reliable yaw positioning under extreme gale loads.",
         specs: [
           "Cold-climate package down to -40°C",
-          "Offshore anti-corrosion surface coating (C5-M)",
+          "Offshore anti-corrosion surface coating (ISO 12944 C5-M)",
         ],
       },
     ],
@@ -296,6 +298,64 @@ export const brandDetailsData = [
       "Automated Guided Vehicles (AGV), Autonomous Mobile Robots & Forklifts",
       "Wind Turbine Rotor, Pitch & Yaw Safety Holding Systems",
       "Stage Machinery, Theatre Rigging & Amusement Rides",
+    ],
+  },
+  {
+    id: "kendrion",
+    name: "Kendrion",
+    website: "https://www.kendrion.com/en/products-services/industrial-brakes",
+    category: "Permanent Magnet & Servo Brakes",
+    tag: "Servo & Safety Brakes",
+    logo: kendrionLogo,
+    image: kendrion1,
+    tagline: "Precision Electromagnetic Permanent-Magnet Brakes & Servo Systems",
+    description:
+      "German-engineered permanent-magnet holding brakes, ultra-slim servo motor brakes, and electromagnetic clutches designed for high-dynamic robotics, medical technology, and precision machine axes.",
+    highlights: [
+      "Backlash-free permanent-magnet brakes with high power-to-volume density",
+      "Ultra-compact Servo Line & Servo Slim Line for tight motor housings",
+      "Fast switching times and minimal residual torque for dynamic CNC & robotics",
+      "Cleanroom and medical-grade designs with low acoustic emissions",
+    ],
+    products: [
+      {
+        series: "Permanent Magnet Safety Brakes",
+        headline: "Backlash-Free High-Torque Servo Brakes (0.5 Nm - 250 Nm)",
+        details:
+          "Single-disc permanent magnet brakes delivering zero backlash, extreme torque density, and reliable fail-safe emergency stopping on dynamic servo axes.",
+        specs: [
+          "Engagement: Backlash-free armature spring actuation",
+          "Temperature Class: F (155°C) continuous industrial rating",
+          "Applications: Collaborative robots, surgical equipment, CNC spindles",
+        ],
+      },
+      {
+        series: "Servo Slim Line Spring-Applied Brakes",
+        headline: "Ultra-Flat Integrated Servo Motor Holding Brakes",
+        details:
+          "Space-saving precision holding and emergency-stop brakes engineered for compact permanent-magnet synchronous servo motors and cobot joints.",
+        specs: [
+          "Compact axial height for low-inertia motor frames",
+          "High emergency braking energy absorption",
+        ],
+      },
+      {
+        series: "Electromagnetic Clutches & Single-Disc Brakes",
+        headline: "High-Cycle Engagement Clutches for Automated Lines",
+        details:
+          "Precision dry-running electromagnetic clutches and tooth clutches enabling rapid, accurate indexing and torque transmission in packaging and factory lines.",
+        specs: [
+          "Voltages: 24 VDC standard (custom voltages available)",
+          "Low-wear friction pairings for millions of operating cycles",
+        ],
+      },
+    ],
+    applications: [
+      "Articulated Industrial Robots, Delta Pickers & Cobot Joints",
+      "Medical Diagnostic Imaging (CT / MRI Gantries) & Surgical Tables",
+      "High-Speed CNC Machine Tools & Precision Servo Spindles",
+      "Semiconductor Wafer Handling & Cleanroom Pick-and-Place",
+      "Packaging, Labelling & High-Cycle Automated Assembly Lines",
     ],
   },
   {

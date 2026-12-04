@@ -51,7 +51,7 @@ const portfolioItems = [
     title: "Emergency Hoist Brake Automation",
     category: "drives",
     categoryLabel: "VFD & Drives",
-    description: "Kendrion Intorq spring-applied electromagnetic brakes for safety-critical industrial cranes.",
+    description: "INTORQ spring-applied electromagnetic brakes for safety-critical industrial cranes.",
   },
 ];
 

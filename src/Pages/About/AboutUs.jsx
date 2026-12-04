@@ -52,7 +52,7 @@ const AboutUs = () => {
               </h2>
               <p className="text-left text-base text-slate-700 leading-relaxed font-normal">
                 GI Tech is a total solution provider and premier authorized supplier of Variable Frequency Drives (VFD) in Dubai & UAE,
-                high-performance frequency inverters and frequency converters, and turnkey automation solutions.
+                high-performance frequency inverters and frequency converters, intelligent soft starters, and turnkey automation solutions.
                 With deep expertise across HVAC, pumps, fans, and manufacturing sectors, we deliver precision systems that
                 cut energy consumption by up to 50% while maximizing operational reliability. Started in 2011 in the UAE,
                 we provide certified engineering backed by world-class brands with local stock and fast GCC dispatch.
@@ -188,7 +188,7 @@ const AboutUs = () => {
               <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-2">
                 <h4 className="text-base font-bold text-slate-900">Safety Braking & Motion</h4>
                 <p className="text-left text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Electromagnetic holding and emergency brakes (Kendrion Intorq)
+                  Electromagnetic servo holding brakes (Kendrion) and modular spring-applied safety brakes (INTORQ)
                   integrated for hoists, passenger elevators, and crane traverse
                   safety systems.
                 </p>

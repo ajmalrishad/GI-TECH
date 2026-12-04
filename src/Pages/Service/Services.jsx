@@ -10,6 +10,7 @@ import serviceImg5 from "../../assets/services/wastewatertreatment.png";
 
 const services = [
   {
+    id: "harmonic",
     title: "Harmonic Study and Analysis",
     description:
       "Comprehensive evaluation of electrical power quality, identifying harmonic distortions, and implementing custom passive/active filters to protect sensitive equipment and reduce energy costs.",
@@ -17,6 +18,7 @@ const services = [
     tag: "Power Quality",
   },
   {
+    id: "vfd-repairs",
     title: "VFD Repairs Dubai & Drive Servicing",
     description:
       "Certified 24/7 VFD repairs in Dubai, Sharjah, and UAE. Component-level diagnostics, IGBT module replacement, gate driver testing, capacitor refurbishment, and dynamic full-load testing of Variable Frequency Drives (VFDs) and AC frequency inverters.",
@@ -24,6 +26,7 @@ const services = [
     tag: "VFD Repairs Dubai",
   },
   {
+    id: "commissioning",
     title: "Commissioning of Control Panels",
     description:
       "On-site installation, field cabling, loop verification, parameter tuning, and startup support for industrial automation control panels, ensuring safe and optimal performance.",
@@ -31,6 +34,7 @@ const services = [
     tag: "On-Site Startup",
   },
   {
+    id: "plc-troubleshooting",
     title: "PLC and Control Panel Troubleshooting",
     description:
       "Swift diagnostic services, network trace, and ladder code troubleshooting for PLC systems, field sensors, and panels to minimize equipment downtime and restore production.",
@@ -38,6 +42,7 @@ const services = [
     tag: "Emergency Support",
   },
   {
+    id: "meggering",
     title: "Earth Leakage Test / Meggering of Motor",
     description:
       "Complete insulation resistance diagnostics and earth leakage testing to identify motor winding degradation, moisture ingress, and prevent catastrophic electrical failures.",
@@ -73,6 +78,7 @@ const TechnicalServices = () => {
           {services.map((service, index) => (
             <motion.div
               key={index}
+              id={service.id}
               whileHover={{ y: -4 }}
               transition={{ duration: 0.2 }}
               className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between"

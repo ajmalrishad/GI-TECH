@@ -58,7 +58,7 @@ const PartnerDetails = () => {
         </div>
       </div>
 
-      {/* Brand Partners Grid: 1. Invertek, 2. KEB, 3. Aucom, 4. Kendrion, 5. Vogel, 6. Solar Pumping Solutions */}
+      {/* Brand Partners Grid: 1. Invertek, 2. KEB, 3. Aucom, 4. INTORQ, 5. Kendrion, 6. Vogel, 7. Solar Pumping Solutions */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {brandDetailsData.map((brand) => (
@@ -75,7 +75,7 @@ const PartnerDetails = () => {
                       <img
                         src={brand.logo}
                         alt={brand.name}
-                        className="max-h-11 w-auto object-contain"
+                        className={`w-auto object-contain ${brand.id === "invertek" ? "max-h-14" : "max-h-11"}`}
                       />
                     ) : (
                       <div className="flex items-center gap-2 text-primary font-bold">
@@ -160,11 +160,11 @@ const PartnerDetails = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 pr-10">
                 <div className="flex items-center gap-4">
                   {activePartnerModal.logo ? (
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border border-slate-200 p-2.5 flex items-center justify-center shrink-0">
+                    <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0 ${activePartnerModal.id === "invertek" ? "p-1.5" : "p-2.5"}`}>
                       <img
                         src={activePartnerModal.logo}
                         alt={activePartnerModal.name}
-                        className="max-h-12 w-auto object-contain"
+                        className={`w-auto object-contain ${activePartnerModal.id === "invertek" ? "max-h-14" : "max-h-12"}`}
                       />
                     </div>
                   ) : (

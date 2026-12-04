@@ -20,6 +20,7 @@ const brandFilterMap = {
   invertek: "drives",
   keb: "motion",
   aucom: "drives",
+  intorq: "motion",
   kendrion: "motion",
   vogel: "gearboxes",
   solartech: "solar",
@@ -153,7 +154,7 @@ const ProductSection = () => {
           ))}
         </div>
 
-        {/* Products Grid: 1. Invertek, 2. KEB, 3. Aucom, 4. Kendrion, 5. Vogel, 6. Solar Pumping Solutions */}
+        {/* Products Grid: 1. Invertek, 2. KEB, 3. Aucom, 4. INTORQ, 5. Kendrion, 6. Vogel, 7. Solar Pumping Solutions */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredBrands.map((brand) => (
             <motion.div
@@ -168,11 +169,11 @@ const ProductSection = () => {
               <div className="relative bg-gradient-to-b from-slate-50 to-slate-100/70 pt-14 px-6 pb-5 h-64 flex items-center justify-center overflow-hidden border-b border-slate-100">
                 {/* Brand Logo Badge */}
                 {brand.logo ? (
-                  <div className="absolute top-3.5 left-4 z-10 bg-white/95 p-1.5 px-3 rounded-lg border border-slate-200/80 shadow-sm max-w-[140px] h-8 flex items-center justify-center">
+                  <div className={`absolute top-3 left-4 z-10 bg-white/95 rounded-lg border border-slate-200/80 shadow-sm flex items-center justify-center ${brand.id === "invertek" ? "px-2.5 py-1 max-w-[175px] h-11" : "p-1.5 px-3 max-w-[140px] h-8"}`}>
                     <img loading="lazy" decoding="async"
                       src={brand.logo}
                       alt={brand.name}
-                      className="max-h-6 w-auto object-contain"
+                      className={`w-auto object-contain ${brand.id === "invertek" ? "max-h-9" : "max-h-6"}`}
                     />
                   </div>
                 ) : (
@@ -271,11 +272,11 @@ const ProductSection = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 pr-10">
                   <div className="flex items-center gap-4">
                     {activeModalBrand.logo ? (
-                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border border-slate-200 p-2.5 flex items-center justify-center shrink-0">
+                      <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0 ${activeModalBrand.id === "invertek" ? "p-1.5" : "p-2.5"}`}>
                         <img loading="lazy" decoding="async"
                           src={activeModalBrand.logo}
                           alt={activeModalBrand.name}
-                          className="max-h-12 w-auto object-contain"
+                          className={`w-auto object-contain ${activeModalBrand.id === "invertek" ? "max-h-14" : "max-h-12"}`}
                         />
                       </div>
                     ) : (

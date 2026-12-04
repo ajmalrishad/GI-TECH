@@ -91,7 +91,7 @@ const GlobalPartners = () => {
           </p>
         </div>
 
-        {/* Brand Cards Grid - Exact Order: Invertek, KEB, Aucom, Kendrion, Vogel, Solar Pumping Solutions */}
+        {/* Brand Cards Grid - Exact Order: Invertek, KEB, Aucom, INTORQ, Kendrion, Vogel, Solar Pumping Solutions */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {brandDetailsData.map((brand) => (
             <motion.div
@@ -112,11 +112,11 @@ const GlobalPartners = () => {
                 </div>
 
                 {brand.logo ? (
-                  <div className="h-20 flex items-center justify-center mb-4 bg-white p-3 rounded-xl border border-slate-200/60 shadow-2xs group-hover:border-primary/30 transition-colors">
+                  <div className={`h-20 flex items-center justify-center mb-4 bg-white rounded-xl border border-slate-200/60 shadow-2xs group-hover:border-primary/30 transition-colors ${brand.id === "invertek" ? "p-1.5" : "p-3"}`}>
                     <img loading="lazy" decoding="async"
                       src={brand.logo}
                       alt={brand.name}
-                      className="max-h-12 w-auto object-contain transition-transform group-hover:scale-105"
+                      className={`w-auto object-contain transition-transform group-hover:scale-105 ${brand.id === "invertek" ? "max-h-16" : "max-h-12"}`}
                     />
                   </div>
                 ) : (
@@ -189,11 +189,11 @@ const GlobalPartners = () => {
               <div className="p-5 sm:p-7 border-b border-slate-100 flex items-start justify-between gap-3 bg-slate-50/80 rounded-t-3xl sticky top-0 z-20 backdrop-blur-sm">
                 <div className="flex items-center gap-4">
                   {activeBrandModal.logo ? (
-                    <div className="h-14 w-28 sm:w-36 bg-white p-2.5 rounded-xl border border-slate-200/80 flex items-center justify-center shadow-2xs shrink-0">
+                    <div className={`h-16 bg-white rounded-xl border border-slate-200/80 flex items-center justify-center shadow-2xs shrink-0 ${activeBrandModal.id === "invertek" ? "w-36 sm:w-44 p-1.5" : "w-28 sm:w-36 p-2.5"}`}>
                       <img loading="lazy" decoding="async"
                         src={activeBrandModal.logo}
                         alt={activeBrandModal.name}
-                        className="max-h-10 w-auto object-contain"
+                        className={`w-auto object-contain ${activeBrandModal.id === "invertek" ? "max-h-12 sm:max-h-14" : "max-h-10"}`}
                       />
                     </div>
                   ) : (

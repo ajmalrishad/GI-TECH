@@ -68,7 +68,8 @@ const StatsSection = () => {
             <p className="text-left text-base sm:text-xl text-slate-800 leading-relaxed font-normal">
               GI Tech is a leading industrial automation and VFD supplier in Dubai & the UAE,
               providing authorized supply of Variable Frequency Drives (VFD in Dubai), high-efficiency
-              frequency inverters & frequency converters (0.37kW to 355kW), and turnkey drive solutions.
+              frequency inverters & frequency converters (0.37kW to 355kW), intelligent soft starters,
+              and turnkey drive solutions.
               Our systems control AC motor speed and torque for pumps, fans, HVAC systems, and heavy industrial machinery,
               cutting energy consumption by up to 50%.
             </p>
@@ -76,7 +77,7 @@ const StatsSection = () => {
             <p className="text-left text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
               Founded in 2011, GI Tech maintains extensive local UAE stock with fast GCC dispatch and dedicated engineer support.
               We are official distributors of Invertek Drives (Optidrive), KEB COMBIVERT motion inverters,
-              Aucom soft starters, Kendrion brakes, and VOGEL precision gearboxes—with IP20, IP55, and IP66 enclosures engineered for high-ambient
+              Aucom soft starters, Kendrion & INTORQ brakes, and VOGEL precision gearboxes—with IP20, IP55, and IP66 enclosures engineered for high-ambient
               GCC dust and humidity. Our dedicated engineering bench also provides certified 24/7 VFD repairs in Dubai to
               rapidly restore plant operations and eliminate unscheduled downtime.
             </p>
