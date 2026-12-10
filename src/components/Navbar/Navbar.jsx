@@ -30,7 +30,7 @@ const menuItems = [
       { name: "Industrial Automation", path: "/automation#industrial" },
       { name: "Building Automation (BMS)", path: "/automation#building" },
       { name: "Water & Wastewater Treatment", path: "/automation#water" },
-      { name: "HVAC & Energy Optimization", path: "/#industries" },
+      { name: "HVAC & Energy Optimization", path: "/automation#building" },
     ],
   },
   {

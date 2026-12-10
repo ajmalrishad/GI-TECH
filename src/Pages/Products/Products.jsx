@@ -14,6 +14,7 @@ import {
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { brandDetailsData } from "../../data/brandDetails";
+import BrandProductList from "../../components/Products/BrandProductList";
 
 // Map filter category to each brand
 const brandFilterMap = {
@@ -51,32 +52,9 @@ const ProductSection = () => {
     };
   }, [activeModalBrand]);
 
-  const handleAddToCart = (brand) => {
-    try {
-      const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
-      const itemIndex = existingCart.findIndex((item) => item.id === brand.id);
-
-      if (itemIndex > -1) {
-        existingCart[itemIndex].quantity = (existingCart[itemIndex].quantity || 1) + 1;
-      } else {
-        existingCart.push({
-          id: brand.id,
-          title: brand.name,
-          brand: brand.name,
-          image: brand.image,
-          description: brand.description,
-          quantity: 1,
-        });
-      }
-
-      localStorage.setItem("cart", JSON.stringify(existingCart));
-      window.dispatchEvent(new Event("cartUpdated"));
-
-      setToastMessage(`${brand.name} added to inquiry cart!`);
-      setTimeout(() => setToastMessage(null), 3000);
-    } catch (e) {
-      console.error(e);
-    }
+  const handleProductAdded = (added) => {
+    setToastMessage(`${added.title} added to inquiry cart!`);
+    setTimeout(() => setToastMessage(null), 3000);
   };
 
   const filteredBrands =
@@ -96,7 +74,7 @@ const ProductSection = () => {
               initial={{ opacity: 0, y: -20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 0.95 }}
-              className="fixed bottom-24 right-4 sm:right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-800 max-w-[calc(100vw-2rem)]"
+              className="fixed bottom-24 right-4 sm:right-6 z-[60] bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-800 max-w-[calc(100vw-2rem)]"
             >
               <div className="p-2 bg-emerald-500/20 text-emerald-400 rounded-lg">
                 <FaShoppingCart size={16} />
@@ -228,20 +206,14 @@ const ProductSection = () => {
                     </ul>
                   </div>
 
-                  {/* Card Action Buttons */}
-                  <div className="pt-1 flex items-center gap-2.5">
-                    <button
-                      onClick={() => handleAddToCart(brand)}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary hover:bg-primaryHover text-white text-sm font-bold rounded-lg shadow-sm hover:shadow transition-all cursor-pointer"
-                    >
-                      <FaShoppingCart size={14} />
-                      <span>Inquire / Add</span>
-                    </button>
+                  {/* Card Action Button */}
+                  <div className="pt-1">
                     <button
                       onClick={() => setActiveModalBrand(brand)}
-                      className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary hover:bg-primaryHover text-white text-sm font-bold rounded-lg shadow-sm hover:shadow transition-all cursor-pointer"
                     >
-                      Details
+                      <FaCogs size={14} />
+                      <span>View Products &amp; Details</span>
                     </button>
                   </div>
                 </div>
@@ -341,38 +313,10 @@ const ProductSection = () => {
                     <FaCogs className="text-primary" size={18} />
                     <span>Product Series from Official Brand Portfolio</span>
                   </h4>
-                  <div className="space-y-4">
-                    {activeModalBrand.products.map((prod, i) => (
-                      <div
-                        key={i}
-                        className="p-5 bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-primary/50 transition-colors"
-                      >
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
-                          <h5 className="text-base font-bold text-slate-900">
-                            {prod.series}
-                          </h5>
-                          <span className="text-xs font-semibold text-primary bg-blue-50 px-2 py-0.5 rounded-md inline-block w-fit">
-                            {prod.headline}
-                          </span>
-                        </div>
-                        <p className="text-left text-sm text-slate-600 font-normal leading-relaxed mb-3">
-                          {prod.details}
-                        </p>
-                        {prod.specs && (
-                          <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
-                            {prod.specs.map((spec, sIdx) => (
-                              <span
-                                key={sIdx}
-                                className="text-xs font-medium text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"
-                              >
-                                {spec}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
+                  <BrandProductList
+                    brand={activeModalBrand}
+                    onAdded={handleProductAdded}
+                  />
                 </div>
 
                 {/* Target Applications & Industrial Sectors */}
@@ -397,13 +341,13 @@ const ProductSection = () => {
                 <div className="flex flex-col sm:flex-row items-center gap-3 pt-5 border-t border-slate-100">
                   <button
                     onClick={() => {
-                      handleAddToCart(activeModalBrand);
                       setActiveModalBrand(null);
+                      navigate("/cart");
                     }}
                     className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 py-3.5 bg-primary hover:bg-primaryHover text-white font-bold text-sm sm:text-base rounded-xl shadow-md cursor-pointer transition-all"
                   >
                     <FaShoppingCart size={15} />
-                    <span>Add {activeModalBrand.name} to Inquiry</span>
+                    <span>View Inquiry Cart</span>
                   </button>
                   <button
                     onClick={() => {

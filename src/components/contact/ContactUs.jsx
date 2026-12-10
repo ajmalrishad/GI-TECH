@@ -9,11 +9,11 @@ import {
   FaWhatsapp,
   FaFax,
   FaBuilding,
-  FaShieldAlt,
   FaExternalLinkAlt,
 } from "react-icons/fa";
 
 const WHATSAPP_NUMBER = "971559241038";
+const CONTACT_EMAIL = "projects@gitek.ae";
 const GOOGLE_MAPS_SEARCH_URL = "https://www.google.com/search?q=GI.Tech+FZE&kgmid=/g/11c0vkv3r4";
 
 const ContactUs = ({ isPage = false }) => {
@@ -25,7 +25,7 @@ const ContactUs = ({ isPage = false }) => {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
-  const [lastWhatsAppUrl, setLastWhatsAppUrl] = useState("");
+  const [lastMailtoUrl, setLastMailtoUrl] = useState("");
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -34,15 +34,27 @@ const ContactUs = ({ isPage = false }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Prepare clear structured lead message for WhatsApp
-    const whatsappMessage = `*GI Tech Automation - New Technical Inquiry*\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n👤 *Client Name:* ${formData.name.trim()}\n🏢 *Corporate Email:* ${formData.email.trim()}\n📞 *Phone Number:* ${formData.phone.trim()}\n⚙️ *Product / Application:* ${formData.interest}\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n📝 *Project Scope & Requirements:*\n${formData.message.trim()}\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n_Submitted via GI Tech Official Web Portal_`;
+    const subject = `Project Quote Request: ${formData.interest} - ${formData.name.trim()}`;
+    const emailBody = [
+      "GI Tech Automation - New Technical Inquiry",
+      "--------------------------------------------------",
+      `Client Name: ${formData.name.trim()}`,
+      `Corporate Email: ${formData.email.trim()}`,
+      `Phone Number: ${formData.phone.trim()}`,
+      `Product / Application: ${formData.interest}`,
+      "--------------------------------------------------",
+      "Project Scope & Requirements:",
+      formData.message.trim(),
+      "--------------------------------------------------",
+      "Submitted via GI Tech Official Web Portal",
+    ].join("\n");
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
-    setLastWhatsAppUrl(url);
+    const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+    setLastMailtoUrl(mailtoUrl);
     setSubmitted(true);
 
-    // Open WhatsApp in new tab
-    window.open(url, "_blank");
+    // Trigger user's default email client cleanly without popup-blocker blank tabs
+    window.location.href = mailtoUrl;
   };
 
   const handleReset = () => {
@@ -236,12 +248,12 @@ const ContactUs = ({ isPage = false }) => {
               {/* Header block aligned with left card */}
               <div className="mb-6">
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                    <FaWhatsapp size={13} />
-                    Direct WhatsApp Dispatch
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                    <FaEnvelope size={12} />
+                    Direct Email Dispatch
                   </span>
                   <span className="text-[11px] font-semibold text-slate-400">
-                    Instant Technical Review
+                    Direct Technical Review
                   </span>
                 </div>
 
@@ -249,33 +261,31 @@ const ContactUs = ({ isPage = false }) => {
                   Request a Project Quote
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed font-normal mt-1.5 lg:min-h-[44px]">
-                  Submit your technical specifications below. Your requirements will be directly formatted and forwarded to our senior engineering desk via WhatsApp for rapid review.
+                  Submit your technical specifications below. Your requirements will be formatted and prepared for direct engineering review via email.
                 </p>
               </div>
 
               {submitted ? (
-                <div className="p-8 text-center bg-emerald-50/80 rounded-2xl border border-emerald-200 space-y-4 my-auto">
-                  <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto text-emerald-600">
+                <div className="p-8 text-center bg-blue-50/70 rounded-2xl border border-blue-200 space-y-4 my-auto">
+                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto text-primary">
                     <FaCheckCircle size={36} />
                   </div>
-                  <h4 className="text-xl font-extrabold text-emerald-950">
-                    Inquiry Ready & WhatsApp Dispatched!
+                  <h4 className="text-xl font-extrabold text-slate-900">
+                    Quote Request Ready for Email!
                   </h4>
-                  <p className="text-sm text-emerald-800 max-w-md mx-auto leading-relaxed">
+                  <p className="text-sm text-slate-700 max-w-md mx-auto leading-relaxed">
                     Thank you, {formData.name}! Your technical requirements have been
-                    prepared for our WhatsApp engineering hotline.
+                    prepared for our senior engineering desk via email.
                   </p>
 
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                    {lastWhatsAppUrl && (
+                    {lastMailtoUrl && (
                       <a
-                        href={lastWhatsAppUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-md transition-all"
+                        href={lastMailtoUrl}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary hover:bg-primaryHover text-white font-bold text-sm rounded-xl shadow-md transition-all"
                       >
-                        <FaWhatsapp size={17} />
-                        <span>Re-open WhatsApp Chat</span>
+                        <FaEnvelope size={15} />
+                        <span>Re-open Email Client</span>
                       </a>
                     )}
                     <button
@@ -379,19 +389,14 @@ const ContactUs = ({ isPage = false }) => {
                     </div>
                   </div>
 
-                  <div className="pt-2 space-y-2">
+                  <div className="pt-3 border-t border-slate-100 mt-auto">
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base rounded-xl shadow-md transition-all cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 text-xs sm:text-sm font-bold text-white bg-primary hover:bg-primaryHover rounded-xl transition-all shadow-sm hover:shadow-md cursor-pointer"
                     >
-                      <FaWhatsapp size={19} />
-                      <span>Send Inquiry via WhatsApp</span>
+                      <FaEnvelope size={16} />
+                      <span>Send Quote via Email</span>
                     </button>
-
-                    <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400 text-center">
-                      <FaShieldAlt className="text-emerald-500" size={11} />
-                      <span>Instant connection with GI Tech senior engineers • No email delay</span>
-                    </div>
                   </div>
                 </form>
               )}

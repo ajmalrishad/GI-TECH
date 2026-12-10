@@ -14,6 +14,7 @@ import {
   FaSolarPanel,
 } from "react-icons/fa";
 import { brandDetailsData } from "../../data/brandDetails";
+import BrandProductList from "../Products/BrandProductList";
 
 const GlobalPartners = () => {
   const [activeBrandModal, setActiveBrandModal] = useState(null);
@@ -270,36 +271,7 @@ const GlobalPartners = () => {
                     </a>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {activeBrandModal.products.map((prod, pIdx) => (
-                      <div
-                        key={pIdx}
-                        className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80 flex flex-col justify-between space-y-2.5"
-                      >
-                        <div>
-                          <span className="text-xs font-bold text-primary uppercase tracking-wide">
-                            {prod.series}
-                          </span>
-                          <h6 className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
-                            {prod.headline}
-                          </h6>
-                          <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                            {prod.details}
-                          </p>
-                        </div>
-                        {prod.specs && (
-                          <div className="pt-2 border-t border-slate-200/60 space-y-1">
-                            {prod.specs.map((sp, sIdx) => (
-                              <div key={sIdx} className="text-xs text-slate-500 flex items-center gap-1.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                                <span>{sp}</span>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
+                  <BrandProductList brand={activeBrandModal} columns={2} />
                 </div>
 
                 {/* Applications Section */}

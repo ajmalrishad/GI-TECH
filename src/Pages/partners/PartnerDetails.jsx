@@ -13,6 +13,7 @@ import {
   FaSolarPanel,
 } from "react-icons/fa";
 import { brandDetailsData } from "../../data/brandDetails";
+import BrandProductList from "../../components/Products/BrandProductList";
 
 const PartnerDetails = () => {
   const [activePartnerModal, setActivePartnerModal] = useState(null);
@@ -224,38 +225,7 @@ const PartnerDetails = () => {
                   <FaCogs className="text-primary" size={18} />
                   <span>Official Product Lines</span>
                 </h4>
-                <div className="space-y-4">
-                  {activePartnerModal.products.map((prod, i) => (
-                    <div
-                      key={i}
-                      className="p-5 bg-white rounded-2xl border border-slate-200 shadow-2xs"
-                    >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
-                        <h5 className="text-base font-bold text-slate-900">
-                          {prod.series}
-                        </h5>
-                        <span className="text-xs font-semibold text-primary bg-blue-50 px-2 py-0.5 rounded-md inline-block w-fit">
-                          {prod.headline}
-                        </span>
-                      </div>
-                      <p className="text-sm text-slate-600 font-normal leading-relaxed mb-3">
-                        {prod.details}
-                      </p>
-                      {prod.specs && (
-                        <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
-                          {prod.specs.map((spec, sIdx) => (
-                            <span
-                              key={sIdx}
-                              className="text-xs font-medium text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"
-                            >
-                              {spec}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                <BrandProductList brand={activePartnerModal} />
               </div>
 
               {/* Applications */}
@@ -277,24 +247,26 @@ const PartnerDetails = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-3 pt-5 border-t border-slate-100">
+              <div className="flex flex-col sm:flex-row items-center gap-3 pt-5 border-t border-slate-100">
                 <button
                   onClick={() => {
                     setActivePartnerModal(null);
-                    navigate("/#products");
+                    navigate("/cart");
                   }}
-                  className="flex-1 py-3.5 bg-primary hover:bg-primaryHover text-white font-bold text-sm sm:text-base rounded-xl shadow-md cursor-pointer text-center"
+                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 py-3.5 bg-primary hover:bg-primaryHover text-white font-bold text-sm sm:text-base rounded-xl shadow-md cursor-pointer text-center"
                 >
-                  View in Products Catalogue
+                  <FaShoppingCart size={15} />
+                  <span>View Inquiry Cart</span>
                 </button>
                 <button
                   onClick={() => {
                     setActivePartnerModal(null);
                     navigate("/contact");
                   }}
-                  className="flex-1 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base rounded-xl cursor-pointer text-center"
+                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base rounded-xl cursor-pointer text-center"
                 >
-                  Request Quotation
+                  <FaFileAlt size={15} />
+                  <span>Request Quotation</span>
                 </button>
               </div>
             </motion.div>
