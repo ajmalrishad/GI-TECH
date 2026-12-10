@@ -65,15 +65,7 @@ const Cart = () => {
   };
 
   const handleBackToProducts = () => {
-    navigate("/");
-    setTimeout(() => {
-      const el = document.getElementById("products");
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }, 150);
+    navigate("/#products");
   };
 
   // Generate WhatsApp inquiry URL directly from cart items

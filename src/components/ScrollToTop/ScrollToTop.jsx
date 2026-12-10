@@ -1,10 +1,20 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const ScrollToTop = () => {
   const { pathname, hash, key } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
+    // Normalize legacy HashRouter URLs (e.g. /#/about or /#/#applications) to clean paths
+    if (hash && hash.startsWith("#/")) {
+      const normalized = hash.slice(1);
+      navigate(normalized.startsWith("/#") ? normalized : normalized || "/", {
+        replace: true,
+      });
+      return;
+    }
+
     const targetId = hash ? hash.replace(/^#/, "") : "";
 
     if (!targetId) {
@@ -32,7 +42,7 @@ const ScrollToTop = () => {
     return () => {
       if (timerId) window.clearTimeout(timerId);
     };
-  }, [pathname, hash, key]);
+  }, [pathname, hash, key, navigate]);
 
   return null;
 };

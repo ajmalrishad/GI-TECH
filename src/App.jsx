@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { HashRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout/Layout";
 import Hero from "./components/Hero/Hero";
 import GlobalPartners from "./components/Partners/Globalpartners";
@@ -27,7 +27,7 @@ const Cart = lazy(() => import("./Pages/Cart/Cart"));
 
 const App = () => {
   return (
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
       <div className="bg-white text-slate-800 min-h-screen antialiased selection:bg-blue-600 selection:text-white">
         <Suspense fallback={<Loader />}>
